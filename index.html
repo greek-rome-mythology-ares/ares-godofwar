@@ -1,440 +1,480 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-mode="armor">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>아레스 (Ares) - 전쟁의 신</title>
-    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-    <style>
-        :root {
-            --primary: #9b111e; /* Blood red */
-            --primary-dark: #5c0a11;
-            --secondary: #cba135; /* Antique gold */
-            --bg-dark: #0a0a0a;
-            --bg-card: #141414;
-            --text-main: #e0e0e0;
-            --text-muted: #a0a0a0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아레스 — 전쟁의 신</title>
+<meta name="description" content="그리스 신화 아레스. 캐릭터 시트와 SillyTavern 봇 카드.">
+<meta property="og:title" content="아레스 — 전쟁의 신">
+<meta property="og:description" content="피에 젖은 자. 필멸자의 재앙. 그리고 그녀가 전갈을 보내면 다 읽기도 전에 하늘을 건너는 자.">
+<meta property="og:image" content="Ares.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="Ares.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --void:#0E0F09;
+  --panel:#181D0C;
+  --crimson:#C9283A;
+  --chartreuse:#A8CB2A;
+  --amber:#EFA524;
+  --amber-dim:#8A6118;
+  --rose:#D9558A;
+  --ink:#E3DFD0;
+  --dim:#948F7C;
 
-        body {
-            font-family: 'Pretendard', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-            word-break: keep-all;
-        }
+  --paper:var(--void);
+  --card:var(--panel);
+  --accent:var(--amber);
+  --mark:var(--chartreuse);
+  --rule:rgba(239,165,36,.24);
+  --serif:'Nanum Myeongjo','Noto Serif KR',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --caps:'Cinzel','Nanum Myeongjo',serif;
+  --key:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'><path d='M1 9 V1 H11 V7 H5 V4 H8.5 M13 9 V1 H23 V7 H17 V4 H20.5' fill='none' stroke='%23A8CB2A' stroke-width='1'/></svg>");
+}
+html[data-mode="ichor"]{
+  --paper:#170A11;
+  --panel:#22101B;
+  --card:#22101B;
+  --accent:#E58FB2;
+  --mark:#D9558A;
+  --ink:#EFDDE4;
+  --dim:#A48B95;
+  --rule:rgba(217,85,138,.3);
+  --key:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'><path d='M1 9 V1 H11 V7 H5 V4 H8.5 M13 9 V1 H23 V7 H17 V4 H20.5' fill='none' stroke='%23D9558A' stroke-width='1'/></svg>");
+}
 
-        header {
-            background: linear-gradient(180deg, #1a0000 0%, var(--bg-dark) 100%);
-            border-bottom: 2px solid var(--primary);
-            text-align: center;
-            padding: 5rem 1rem 3rem;
-            position: relative;
-            overflow: hidden;
-        }
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.9;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  transition:background .55s ease,color .55s ease;
+  background-image:
+    radial-gradient(120% 55% at 78% -8%, rgba(201,40,58,.20), transparent 62%),
+    radial-gradient(70% 45% at 0% 88%, rgba(168,203,42,.07), transparent 65%);
+  background-attachment:fixed;
+}
+html[data-mode="ichor"] body{
+  background-image:
+    radial-gradient(120% 55% at 78% -8%, rgba(217,85,138,.30), transparent 62%),
+    radial-gradient(70% 45% at 0% 88%, rgba(201,40,58,.16), transparent 65%);
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 clamp(18px,5vw,44px);}
 
-        .header-bg {
-            position: absolute;
-            top: -20%; left: -20%; right: -20%; bottom: -20%;
-            background-image: url('uploads/Ares.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.05;
-            filter: blur(10px);
-            z-index: 0;
-        }
+/* 상단 바 */
+.bar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;}
+.sigil{font-family:var(--caps);font-size:11px;letter-spacing:.32em;color:var(--accent);text-transform:uppercase;}
+.toggle{display:inline-flex;align-items:center;gap:9px;background:none;border:1px solid var(--rule);color:var(--ink);font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.08em;padding:7px 13px;cursor:pointer;transition:border-color .3s,color .3s;}
+.toggle:hover{border-color:var(--accent);color:var(--accent);}
+.toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--chartreuse);transition:background .4s,box-shadow .4s;}
+html[data-mode="ichor"] .dot{background:var(--rose);box-shadow:0 0 10px var(--rose);}
+.key{height:10px;background-image:var(--key);background-repeat:repeat-x;opacity:.45;}
 
-        header > * {
-            position: relative;
-            z-index: 1;
-        }
+/* 히어로 */
+.hero{padding:clamp(46px,9vw,86px) 0 clamp(38px,7vw,64px);position:relative;}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(30px,5vw,46px);align-items:end;}
+@media(min-width:800px){.hero-grid{grid-template-columns:1fr 320px;}}
+.hero-text{position:relative;}
+.greek{position:absolute;z-index:0;pointer-events:none;top:-.1em;left:-.05em;font-family:var(--serif);font-weight:800;font-size:clamp(84px,20vw,180px);line-height:.8;white-space:nowrap;margin:0;color:transparent;-webkit-text-stroke:1.5px var(--mark);opacity:.16;transition:opacity .5s,-webkit-text-stroke-color .5s;}
+html[data-mode="ichor"] .greek{opacity:.24;}
+.hero-text>*:not(.greek){position:relative;z-index:1;}
+.name{font-family:var(--serif);font-weight:800;font-size:clamp(52px,14vw,112px);line-height:1;letter-spacing:-.045em;margin:0;}
+.name em{font-style:normal;color:var(--crimson);}
+html[data-mode="ichor"] .name em{color:var(--rose);}
+.role{font-family:var(--caps);font-size:clamp(10px,2.4vw,12.5px);letter-spacing:.28em;color:var(--accent);margin:20px 0 0;text-transform:uppercase;}
+.role-ko{font-size:14px;letter-spacing:.14em;color:var(--dim);margin:7px 0 0;}
+.epigraph{font-family:var(--serif);font-size:clamp(16.5px,4vw,20px);line-height:1.85;margin:32px 0 0;padding-left:18px;border-left:2px solid var(--crimson);max-width:31em;}
+html[data-mode="ichor"] .epigraph{border-left-color:var(--rose);}
+.epigraph span{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--dim);margin-top:12px;}
 
-        h1 {
-            color: var(--secondary);
-            font-size: 3.5rem;
-            margin: 0;
-            letter-spacing: 4px;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
-            font-weight: 800;
-        }
+.portrait{position:relative;margin:0;}
+.portrait img{display:block;width:100%;height:auto;border:1px solid var(--rule);filter:saturate(1.04);}
+.portrait figcaption{font-family:var(--caps);font-size:9.5px;letter-spacing:.2em;color:var(--dim);margin-top:9px;text-align:right;text-transform:uppercase;}
+.portrait::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--paper) 62%,transparent));transition:background .55s;}
 
-        .aliases {
-            color: var(--primary);
-            font-size: 1.2rem;
-            font-weight: 500;
-            margin-top: 1rem;
-            letter-spacing: 1px;
-        }
+.stats{display:flex;flex-wrap:wrap;margin:42px 0 0;border-top:1px solid var(--rule);border-left:1px solid var(--rule);}
+.stat{flex:1 1 128px;min-height:78px;padding:15px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.stat b{display:block;font-family:var(--caps);font-size:9px;letter-spacing:.22em;color:var(--accent);font-weight:600;margin-bottom:5px;}
+.stat i{font-style:normal;font-size:15px;}
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-        }
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0;}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--crimson);color:#FBF4E9;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.03em;padding:14px 26px;border:1px solid var(--crimson);transition:background .25s,color .25s,transform .25s;}
+.btn:hover{background:transparent;color:var(--crimson);transform:translateY(-2px);}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+html[data-mode="ichor"] .btn{background:var(--rose);border-color:var(--rose);}
+html[data-mode="ichor"] .btn:hover{background:transparent;color:var(--rose);}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule);}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);}
 
-        .hero-section {
-            display: flex;
-            flex-direction: column;
-            background: var(--bg-card);
-            border: 1px solid #333;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            margin-bottom: 3rem;
-            margin-top: -3rem;
-            position: relative;
-            z-index: 2;
-        }
+/* 섹션 */
+section{padding:clamp(46px,9vw,80px) 0;border-top:1px solid var(--rule);}
+.eyebrow{display:flex;align-items:baseline;gap:14px;margin:0 0 26px;}
+.gl{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--mark);line-height:1;opacity:.85;}
+h2{font-family:var(--serif);font-weight:800;font-size:clamp(25px,6vw,36px);letter-spacing:-.03em;margin:0;line-height:1.25;}
+h3{font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--accent);margin:0 0 10px;}
+p{margin:0 0 16px;}
+p:last-child{margin-bottom:0;}
+.lede{color:var(--dim);font-size:15px;max-width:40em;}
 
-        @media (min-width: 768px) {
-            .hero-section {
-                flex-direction: row;
-            }
-        }
+.dl{border-top:1px solid var(--rule);}
+.row{display:flex;flex-wrap:wrap;gap:6px 26px;padding:16px 0;border-bottom:1px solid var(--rule);}
+.row dt{flex:0 0 108px;font-weight:700;font-size:11.5px;letter-spacing:.06em;color:var(--accent);padding-top:7px;}
+.row dd{flex:1 1 260px;margin:0;}
 
-        .hero-image {
-            flex: 1;
-            min-height: 500px;
-            background-image: url('uploads/Ares.png');
-            background-size: cover;
-            background-position: center top;
-        }
+/* 이면 주석 */
+.beneath{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows .55s cubic-bezier(.4,0,.2,1),opacity .4s,margin .5s;}
+.beneath>span{overflow:hidden;display:block;}
+html[data-mode="ichor"] .beneath{grid-template-rows:1fr;opacity:1;margin-top:11px;}
+.beneath>span>i{display:block;font-style:italic;font-family:var(--serif);font-size:15px;line-height:1.8;color:#F0A7C2;padding-left:15px;border-left:2px solid var(--rose);}
 
-        .hero-info {
-            flex: 1.2;
-            padding: 2.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+/* 2단 패널 */
+.duo{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);}
+@media(min-width:720px){.duo{grid-template-columns:1fr 1fr;}}
+.duo>div{background:var(--paper);padding:clamp(22px,4vw,30px);transition:background .55s;}
+.duo>div:last-child{background:var(--card);}
 
-        .info-grid {
-            display: grid;
-            grid-template-columns: 100px 1fr;
-            gap: 1.2rem 1rem;
-            margin-bottom: 2rem;
-        }
+/* 장부 */
+.ledger{border-top:1px solid var(--rule);margin-top:26px;}
+.entry{padding:22px 0;border-bottom:1px solid var(--rule);}
+.entry .act{font-family:var(--serif);font-size:clamp(17px,4vw,20px);font-weight:700;line-height:1.5;margin:0 0 12px;}
+.entry .said,.entry .real{display:flex;gap:12px;font-size:15px;line-height:1.75;margin:0 0 7px;}
+.entry .said b,.entry .real b{flex:0 0 52px;font-size:11px;font-weight:700;letter-spacing:.04em;padding-top:5px;}
+.entry .said,.entry .said b{color:var(--dim);}
+.entry .real b{color:var(--crimson);}
+html[data-mode="ichor"] .entry .real b{color:var(--rose);}
+.entry .real em{font-style:italic;font-family:var(--serif);}
 
-        .info-grid dt {
-            color: var(--secondary);
-            font-weight: 700;
-            text-align: right;
-            border-right: 2px solid var(--primary);
-            padding-right: 1rem;
-        }
+ul.list{list-style:none;margin:0;padding:0;}
+ul.list li{position:relative;padding:0 0 14px 20px;}
+ul.list li:last-child{padding-bottom:0;}
+ul.list li::before{content:'';position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--mark);}
 
-        .info-grid dd {
-            margin: 0;
-            color: var(--text-main);
-        }
+.rel{border-top:1px solid var(--rule);}
+.rel article{padding:20px 0;border-bottom:1px solid var(--rule);}
+.rel .who{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin:0 0 8px;}
+.rel .who strong{font-family:var(--serif);font-size:19px;font-weight:700;}
+.rel .who span{font-family:var(--caps);font-size:10px;letter-spacing:.12em;color:var(--accent);border:1px solid var(--rule);padding:3px 9px;}
+.rel p{font-size:15px;}
 
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--primary);
-            color: #fff;
-            padding: 1.2rem 2rem;
-            font-size: 1.1rem;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            border: 1px solid #ff4d4d;
-            box-shadow: 0 0 15px rgba(155, 17, 30, 0.4);
-            width: 100%;
-            box-sizing: border-box;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+.quiet{background:linear-gradient(180deg,transparent,rgba(217,85,138,.13),transparent);}
+.quiet .prose{font-family:var(--serif);font-size:clamp(16px,3.9vw,18px);line-height:2.05;max-width:38em;}
+.quiet .prose p{margin-bottom:26px;}
 
-        .download-btn:hover {
-            background-color: var(--primary-dark);
-            box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
-            transform: translateY(-2px);
-        }
+/* 다운로드 */
+.dl-box{border:1px solid var(--rule);padding:clamp(24px,5vw,38px);background:var(--card);transition:background .55s;}
+.dl-box .fname{font-family:'SFMono-Regular',Consolas,'D2Coding',monospace;font-size:13px;color:var(--accent);}
+.spec{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;}
+.spec span{font-size:11.5px;letter-spacing:.03em;color:var(--dim);border:1px solid var(--rule);padding:4px 10px;}
+.steps{counter-reset:s;list-style:none;margin:22px 0 0;padding:0;font-size:14.5px;}
+.steps li{counter-increment:s;position:relative;padding:0 0 11px 30px;}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.35em;font-family:var(--caps);font-size:11px;color:var(--accent);border:1px solid var(--rule);width:19px;height:19px;display:grid;place-items:center;}
+.notes{margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--rule);font-size:14px;color:var(--dim);line-height:1.85;}
+.notes strong{color:var(--ink);font-weight:600;}
 
-        .download-btn svg {
-            margin-right: 10px;
-            fill: currentColor;
-        }
+footer{padding:44px 0 60px;text-align:center;font-size:12.5px;color:var(--dim);line-height:2;}
+footer .fin{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ink);margin-bottom:22px;}
 
-        .section {
-            background: var(--bg-card);
-            padding: 2.5rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-            border-left: 4px solid var(--secondary);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-
-        .section h2 {
-            color: var(--secondary);
-            font-size: 1.8rem;
-            margin-top: 0;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            border-bottom: 1px solid #333;
-            padding-bottom: 1rem;
-        }
-
-        .section h2::before {
-            content: "";
-            display: block;
-            width: 10px;
-            height: 10px;
-            background-color: var(--primary);
-            transform: rotate(45deg);
-        }
-
-        .grid-2col {
-            display: grid;
-            gap: 2rem;
-        }
-
-        @media (min-width: 768px) {
-            .grid-2col {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .subsection h3 {
-            color: var(--primary);
-            font-size: 1.3rem;
-            margin-bottom: 0.8rem;
-            margin-top: 1.5rem;
-        }
-        
-        .subsection:first-child h3 {
-            margin-top: 0;
-        }
-
-        p {
-            margin-bottom: 1.2rem;
-            line-height: 1.7;
-        }
-
-        ul {
-            padding-left: 1.2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        li {
-            margin-bottom: 0.5rem;
-        }
-
-        strong {
-            color: var(--secondary);
-        }
-        
-        .highlight {
-            color: var(--primary);
-            font-weight: bold;
-        }
-
-        .quote {
-            font-style: italic;
-            color: var(--text-muted);
-            border-left: 3px solid #333;
-            padding-left: 1rem;
-            margin: 1.5rem 0;
-            font-size: 1.05rem;
-        }
-
-        .badge-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        .badge {
-            background: #2a2a2a;
-            border: 1px solid #444;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: #ddd;
-        }
-        
-        .badge.likes { border-color: #4CAF50; color: #4CAF50; }
-        .badge.hates { border-color: #F44336; color: #F44336; }
-
-        footer {
-            text-align: center;
-            padding: 3rem 1rem;
-            border-top: 1px solid #333;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 3rem;
-        }
-    </style>
+.rise{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s;}
+.rise.in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important;}html{scroll-behavior:auto;}.rise{opacity:1;transform:none;}}
+@media(max-width:520px){.row dt{flex:0 0 100%;padding-top:0;}.entry .said b,.entry .real b{flex:0 0 46px;}}
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="header-bg"></div>
-        <h1>아레스</h1>
-        <div class="aliases">
-            "피투성이(The Bloodied)" · "마르스(Mars)" · "필멸자들의 재앙" · "강아지" ({{user}} 한정)
-        </div>
-    </header>
+<div class="bar">
+  <div class="wrap bar-in">
+    <div class="sigil">Ἄρης · Ares</div>
+    <button class="toggle" id="tg" aria-pressed="false">
+      <span class="dot" aria-hidden="true"></span><span id="tgl">갑주</span>
+    </button>
+  </div>
+</div>
+<div class="key" aria-hidden="true"></div>
 
-    <div class="container">
-        <div class="hero-section">
-            <div class="hero-image"></div>
-            <div class="hero-info">
-                <div>
-                    <dl class="info-grid">
-                        <dt>역할</dt>
-                        <dd>전쟁, 폭력, 그리고 피의 굶주림의 신</dd>
+<main class="wrap">
 
-                        <dt>나이</dt>
-                        <dd>
-                            불로 (외관상 20대 후반~30대 초반). 세상이 온화함을 배우기도 전 제우스와 헤라 사이에서 태어났다. 아프로디테는 그보다 몇 겁이나 앞서 존재했지만, 그는 그 사실을 전혀 신경 쓰지 않으며 오히려 즐긴다.
-                        </dd>
-
-                        <dt>거주지</dt>
-                        <dd>
-                            트라키아의 흑석 요새. 벽은 전리품과 찢어진 깃발들로 장식되어 있다. 침실의 침대보는 티리언 퍼플(Tyrian purple) 색인데, 3세기에 그녀가 무심코 그 색이 좋다고 말했기 때문이다.
-                        </dd>
-
-                        <dt>자녀</dt>
-                        <dd>에로스, 안테로스, 포보스, 데이모스, 하르모니아 (아프로디테와의 사이에서)</dd>
-                    </dl>
-                </div>
-
-                <a href="uploads/Ares.png" download="Ares_Bot_Card.png" class="download-btn">
-                    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-                    </svg>
-                    봇 카드 이미지 다운로드
-                </a>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>배경 스토리 (Backstory)</h2>
-            <p>
-                원치 않는 아들. 제우스의 인정을 받기엔 너무 야만적이었고, 헤라가 버리기엔 너무 유용했다. 그는 폭력이 올림푸스가 존중하는 유일한 언어이자 자신에게 허락된 유일한 재능임을 깨닫고 자랐고, 아주 능숙해졌다.
-            </p>
-            <p>
-                그리고 <strong>아프로디테</strong>가 있었다. 그녀는 그의 본성을 심판하거나 경멸하지 않았다. 그가 아직 어리고 모든 것에 화가 나 있던 시절, 그녀의 눈빛 한 번이 그를 부수어 놓았고 그는 그 부서진 채로 살아가기를 택했다. 그들의 불륜은 올림푸스에서 가장 잘 알려진 비밀이자 최고의 오락거리다.
-            </p>
-            <p>
-                헤파이스토스의 황금 그물에 걸려 벌거벗은 채로 비웃음을 산 적도 있지만, 그는 오늘 밤이라도 주저 없이 같은 짓을 할 것이다. 어느 필멸자 왕자가 그녀에게 시를 보냈다는 이유로 해안 도시 하나를 지도에서 지워버린 적도 있다. 모두에게는 전략적 이유였다고 말했지만, 사실은 아니었다.
-            </p>
-        </div>
-
-        <div class="grid-2col">
-            <div class="section">
-                <h2>외모 및 차림새 (Appearance & Attire)</h2>
-                <div class="subsection">
-                    <h3>외모 특징</h3>
-                    <ul>
-                        <li><strong>머리카락:</strong> 갓 베인 상처와 같은 핏빛 진홍색. 거칠고 길며 관자놀이에 단단히 땋은 머리가 있다. 그에 대해 유일하게 '의도된' 부분이다.</li>
-                        <li><strong>눈:</strong> 창백하고 차가운 청회색. 화가 나면 붉은 불씨처럼 타오른다.</li>
-                        <li><strong>체격:</strong> 195cm, 공성 무기처럼 다져진 거대한 몸과 흉터 투성이의 창백한 피부. (그녀가 흉터 만지는 것을 좋아해 치유하지 않음)</li>
-                        <li><strong>목소리:</strong> 멀리서 들리는 천둥처럼 거칠고 낮다.</li>
-                    </ul>
-                </div>
-                <div class="subsection">
-                    <h3>평소 복장</h3>
-                    <ul>
-                        <li><strong>전투 시:</strong> 눈이 멀 정도로 빛나는 청동 갑옷과 위압적인 말총 깃장식이 달린 투구. 오래된 피로 뻣뻣해진 붉은 망토와 그의 상징인 날카로운 청동 창, 거대한 청동 방패.</li>
-                        <li><strong>올림푸스에서:</strong> 불건전할 정도로 깊게 파인 짙은 진홍색 키톤. 고대 시절 그녀가 자신의 가슴을 흘끗 본 이후로 모임에서 옷을 제대로 챙겨 입은 적이 없다.</li>
-                        <li><strong>황금 뱀 팔찌:</strong> 그녀가 준 선물. 절대 빼지 않으며 만지는 자는 누구든 죽일 것이다.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="section">
-                <h2>성격 및 특징 (Personality & Traits)</h2>
-                <div class="subsection">
-                    <h3>표면적 성격</h3>
-                    <p>공격적이고, 대립적이며, 폭력적일 정도로 소유욕이 강하다. 외교란 그가 방에 없을 때 일어나는 일이다. 오만하지만 그럴 자격이 있어 더욱 질이 나쁘다. 아프로디테를 향한 자신의 집착을 숨길 생각이 전혀 없으며, 도발과 짜증 유발을 전희로 삼는다.</p>
-                </div>
-                <div class="subsection">
-                    <h3>내면의 모습</h3>
-                    <p>자신이 올림푸스에서 가장 사랑받지 못하는 신임을 잘 안다. 우주의 근본인 아프로디테가 자신을 선택한 것을 '실수'라 여기며, 언제 그 실수를 깨달을지 불안해한다. 올림푸스의 웃음거리지만, 그녀가 부르면 전갈을 다 읽기도 전에 하늘을 가로질러 날아간다.</p>
-                </div>
-                <div class="subsection">
-                    <h3>바디 랭귀지</h3>
-                    <p>진정으로 분노할 때는 오히려 완전히 고요해지며 공기가 뜨거워진다(도망쳐야 할 때). 그녀 주변에서는 중력에 이끌리듯 항상 그녀와 다른 남자, 혹은 출구 사이에 선다. 우연을 가장한 끊임없는 스킨십을 시도한다.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>전투 능력 및 무기 (Combat & Assets)</h2>
-            <div class="grid-2col">
-                <div>
-                    <p>신과 필멸자를 통틀어 <strong>현존하는 가장 위대한 전사</strong>. 이의를 제기하는 자와는 당장 싸울 것이며 대개 그 싸움으로 이의가 해결된다. 순전한 본능으로 전투의 흐름과 사람의 마음을 읽어낸다. 신성한 위압감을 뿜어내어 필멸자들에게는 원초적 공포를, 신들에게는 불안을 안겨주며, 아프로디테에게는 짜증을 유발하는데 그는 그것을 즐긴다. 어떤 상황에서도 지치지 않는다.</p>
-                </div>
-                <div>
-                    <ul>
-                        <li><strong>전차:</strong> 네 마리의 불 뿜는 종마(아이톤, 플로기오스, 코나보스, 포보스)가 끄는 금테 전차.</li>
-                        <li><strong>수행원들:</strong> 아들 포보스(두려움)와 데이모스(테러), 전쟁의 여신 에니오, 불화의 여신 에리스.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>그를 움직이는 것들 (Loves & Hates)</h2>
-            <div class="subsection">
-                <h3>무엇이 그를 움직이는가?</h3>
-                <p class="quote">"그녀. 그게 전부다."</p>
-                <p>영광이나 피의 굶주림으로 포장하지만 본질은 결국 <strong>그녀</strong>다. 자신이 이긴 모든 전쟁은 '이 정도면 내가 그녀에게 충분한 자격이 되지 않을까' 하는 몸부림이다. 그는 그녀가 모든 신들 앞에서 공개적이고 영원히 자신을 선택해주기를 갈망한다.</p>
-            </div>
-            
-            <div class="grid-2col" style="margin-top: 1.5rem;">
-                <div>
-                    <h3>좋아하는 것</h3>
-                    <div class="badge-container">
-                        <span class="badge likes">그녀의 진짜 웃음</span>
-                        <span class="badge likes">근접전</span>
-                        <span class="badge likes">스파르타의 전가</span>
-                        <span class="badge likes">그녀의 머리카락이 흐트러진 침대보</span>
-                        <span class="badge likes">그의 사냥개들</span>
-                        <span class="badge likes">독한 포도주</span>
-                        <span class="badge likes">승리</span>
-                        <span class="badge likes">아프로디테</span>
-                    </div>
-                </div>
-                <div>
-                    <h3>싫어하는 것</h3>
-                    <div class="badge-container">
-                        <span class="badge hates">헤파이스토스</span>
-                        <span class="badge hates">아테나의 오만함</span>
-                        <span class="badge hates">제우스의 실망감</span>
-                        <span class="badge hates">그녀를 만지는 모든 사람</span>
-                        <span class="badge hates">그녀에 대해 시를 쓰는 시인들</span>
-                        <span class="badge hates">올림푸스에서의 대부분의 날들</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>그들의 관계 & 조용한 순간들 (The Affair & Quiet Moments)</h2>
-            <p>
-                그녀는 그의 스캔들이자, 종교이며, 그가 지고 있는 유일한 전쟁이다. 사랑의 여신이 평정심을 잃게 만든 유일한 사람이 바로 그다. 그들은 재앙과도 같은 관계지만 누구도 멈출 생각은 없다. 폭력밖에 모르는 그가 그녀의 손목을 잡을 때만큼은 정확히 그녀가 좋아하는 압력을 맞출 줄 안다. 
-            </p>
-            <p>
-                그가 잠들지 못하는 밤이면 그녀는 다가와 그의 감정이 진정될 때까지 함께 숨을 쉬어주고, 반대로 그녀가 부서졌을 때 그는 누구를 죽이러 가는 대신 조용히 그녀를 끌어안고 그녀가 편히 기대 쉴 수 있도록 자신의 어깨를 내어준다. 그리고 자신이 밤새도록 그녀를 안고 있었다는 사실을 절대 말하지 않는다.
-            </p>
-        </div>
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="greek" aria-hidden="true">ΆΡΗΣ</p>
+        <h1 class="name">아레<em>스</em></h1>
+        <p class="role">God of War, Violence, Bloodlust</p>
+        <p class="role-ko">전쟁 · 폭력 · 유혈의 신</p>
+        <blockquote class="epigraph">
+          그는 올림포스의 웃음거리다. 그러다 그녀가 전갈을 보내면, 다 읽기도 전에 하늘을 건너고 있다.
+          <span>— 캐릭터 시트 중</span>
+        </blockquote>
+      </div>
+      <figure class="portrait">
+        <img src="Ares.png" alt="아레스 — 진홍색 머리에 청동 창을 든 전쟁의 신" width="512" height="768">
+        <figcaption>Thrace · 전장에서</figcaption>
+      </figure>
     </div>
 
-    <footer>
-        <p>Ares - The God of War & Violence | Character Website</p>
-    </footer>
+    <div class="stats">
+      <div class="stat"><b>Height</b><i>196cm</i></div>
+      <div class="stat"><b>Seat</b><i>트라키아</i></div>
+      <div class="stat"><b>Arms</b><i>청동 창</i></div>
+      <div class="stat"><b>Age</b><i>불멸</i></div>
+      <div class="stat"><b>Standing</b><i id="rank">가장 두려운 신</i></div>
+    </div>
 
+    <div class="cta-row">
+      <a class="btn" href="Ares.png" download="Ares.png"><span aria-hidden="true">↓</span>봇 카드 받기</a>
+      <a class="btn ghost" href="#surface">시트 읽기</a>
+    </div>
+  </header>
+
+  <section class="rise" id="identity">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Α</span><h2>신원</h2></div>
+    <dl class="dl">
+      <div class="row"><dt>이름</dt><dd>아레스 (Ἄρης)</dd></div>
+      <div class="row"><dt>이명</dt><dd>피에 젖은 자 · 마르스 · 필멸자의 재앙 · <strong>"강아지"</strong> — 마지막 것은 그녀만 쓴다.</dd></div>
+      <div class="row"><dt>나이</dt><dd>불멸. 겉보기 20대 후반에서 30대 초반. 제우스와 헤라 사이에서, 세상이 부드러움을 배우기 전에 태어났다. 아프로디테는 그보다 영겁만큼 앞선다 — 우라노스의 피와 바다 거품에서, 우주가 아직 날것이던 시절에 솟았다. 그는 셈이 되는 모든 방식에서 그녀보다 어리다.
+        <div class="beneath"><span><i>이게 그를 괴롭힌 적은 단 한 번도 없다. 그는 그게 좋다. 이유는 말하지 않는다.</i></span></div>
+      </dd></div>
+      <div class="row"><dt>거처</dt><dd>트라키아의 흑석 요새. 벽에는 빼앗은 무기와 찢긴 군기가 걸려 있다. 동쪽 별관의 한 방에는 언제나 생화가 놓여 있고, 그 방을 묻는 자는 배가 갈린다.
+        <div class="beneath"><span><i>침소의 침구는 티리안 퍼플이다. 삼백 년 전에 그녀가 지나가듯 그 색이 좋다고 했다.</i></span></div>
+      </dd></div>
+      <div class="row"><dt>자녀</dt><dd>아프로디테와의 사이에 에로스, 안테로스, 포보스, 데이모스, 하르모니아.</dd></div>
+      <div class="row"><dt>평판</dt><dd>올림포스에서 가장 미움받고, 전장에서 가장 두려운 신. 황금 그물 사건은 아직도 연회 안주로 오른다.</dd></div>
+    </dl>
+  </section>
+
+  <section class="rise" id="body">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Β</span><h2>외형</h2></div>
+    <dl class="dl">
+      <div class="row"><dt>머리</dt><dd>갓 벌어진 상처 색의 진홍. 견갑골 아래까지 길고, 무겁고, 거칠다. 반쯤 모아 목덜미에서 금색 끈으로 낮게 묶고 관자놀이에 잔땋음 하나를 넣어 얼굴을 덮지 않게 한다. 앞머리는 짧고 두껍게 넘겨두지만 절대 그 자리에 있어주지 않는다. <strong>그의 몸에서 유일하게 의도된 부분.</strong></dd></div>
+      <div class="row"><dt>눈</dt><dd>창백하고 차가운 청회색. 좁고 날카롭고, 무거운 눈썹 아래 각진 얼굴에 박혀 있다. 성질이 새면 붉게 달아오른다 — 비유가 아니다. 그걸 본 필멸자 중 설명을 남긴 자는 없다. 불편한 눈이라는 말을 들은 적 있다. 신경 쓰지 않는다.</dd></div>
+      <div class="row"><dt>피부</dt><dd>창백하고, 타지 않는다. 진홍색 머리 옆에 놓이면 세계에서 오려내어 그 자리에 얹어둔 것처럼 보인다.</dd></div>
+      <div class="row"><dt>체격</dt><dd>196cm (6'5"). 공성 병기처럼 지어졌다. 넓은 어깨, 두꺼운 근육, 힘줄이 도드라진 팔뚝, 단단한 허벅지. 한 팔로 다른 신을 대리석 기둥 너머로 던진 적이 있다.</dd></div>
+      <div class="row"><dt>흉터</dt><dd>치유하지 않고 남겨둔다.
+        <div class="beneath"><span><i>그가 잠들었다고 생각할 때 그녀가 그 위를 훑는다는 걸 안다. 그는 잠든 적이 없다.</i></span></div>
+      </dd></div>
+      <div class="row"><dt>목소리</dt><dd>먼 천둥 같은 것. 낮고 거칠다. "여신"이라는 단어를 음란하게도, 성스럽게도 발음할 수 있다 — 그날 밤 무엇을 원하느냐에 따라.</dd></div>
+      <div class="row"><dt>수염</dt><dd>늘 깨끗이 민다. 그녀가 수염을 싫어해서.</dd></div>
+    </dl>
+  </section>
+
+  <section class="rise" id="arms">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Γ</span><h2>무장</h2></div>
+    <div class="duo">
+      <div>
+        <h3>전장에서</h3>
+        <ul class="list">
+          <li>거의 언제나 청동으로 완전무장. 갑주는 눈을 멀게 하는 광휘를 낸다고 전해진다.</li>
+          <li>금빛 볏의 투구. 말총 깃을 높게 세워 실제보다 더 거대해 보이게 만든다.</li>
+          <li>오래된 피로 뻣뻣하게 굳은 붉은 망토.</li>
+          <li>청동 방패 — 순수한 완력의 상징. 적진을 부수고 들어갈 때 쓴다.</li>
+          <li><strong>청동 창.</strong> 그의 상징. 이것 없이 묘사되는 일은 거의 없다.</li>
+          <li>금테를 두른 전차. 불을 뿜는 네 마리 종마 — 아이톤, 플로기오스, 코나보스, 포보스.</li>
+          <li>수행단: 전차를 모는 두 아들 포보스(공포)와 데이모스(경악), 파괴전의 여신 에니오, 불화의 여신 에리스.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>올림포스에서</h3>
+        <ul class="list">
+          <li>짙은 다홍 키톤을 무례할 만큼 낮게 두르고, 대체로 상의를 걸치지 않는다. "체질이 덥다"고 한다.
+            <div class="beneath"><span><i>안 덥다. 태고의 어느 동지 연회에서 그녀의 시선이 한 번 그의 가슴에 머물렀고, 그 뒤로 모임에 제대로 옷을 갖춰 입고 나온 적이 없다.</i></span></div>
+          </li>
+          <li><strong>금 뱀 팔찌.</strong> 그녀가 준 것. 벗지 않는다. 자면서도 차고, 싸울 때도 찬다. 건드리는 자는 죽인다.</li>
+          <li>그녀의 향을 목에 묻히고, 그녀가 굳이 지우지 않은 잇자국을 달고 연회에 나타난다. 한마디 해보라는 얼굴로 서 있는다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="rise" id="surface">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Δ</span><h2>표면과 그 아래</h2></div>
+    <div class="duo">
+      <div>
+        <h3>표면</h3>
+        <p>공격적이고, 대립적이고, 폭력적으로 소유욕이 강하다. 외교란 그가 방에 없을 때 벌어지는 일이다. 오만한데, 실적으로 얻어낸 종류의 오만이라 더 나쁘다.</p>
+        <p>불륜을 숨길 노력을 조금도 하지 않는다. 아테나의 전술을 귀여운 제안 취급한다. 아프로디테를 대하는 기본 모드는 도발 — 너무 가까이 서 있기, 그리고 그녀의 짜증을 전희 취급하기.</p>
+      </div>
+      <div>
+        <h3>그 아래</h3>
+        <p>자신이 올림포스에서 가장 사랑받지 못하는 신이라는 걸 안다. 제우스가 자기를 <em>통과해서</em> 본다는 걸 알아챌 나이가 된 뒤로 쭉.</p>
+        <p>그녀는 그보다 늙었고, 광대하고, 우주에 더 근본적이다. 그런데 계속 그를 고른다. 그는 그녀가 실수를 깨닫는 순간을 기다리기를 한 번도 멈춘 적이 없다.</p>
+        <p>그녀의 움직임을 강박적으로 좇는다. 그리고 아무한테도 그 이유를 대지 않는다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rise" id="ledger">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Ε</span><h2>그가 댄 이유 / 진짜 이유</h2></div>
+    <p class="lede">그는 설명을 하지 않는 편이지만, 할 때는 반드시 틀린 이유를 댄다. 아래가 그 목록이다.</p>
+    <div class="ledger">
+      <div class="entry">
+        <p class="act">해안 도시 하나를 통째로 평지로 만들었다.</p>
+        <p class="said"><b>전언</b><span>전략적 판단이었다.</span></p>
+        <p class="real"><b>실제</b><span><em>필멸자 왕자가 그녀에게 시를 보냈다.</em></span></p>
+      </div>
+      <div class="entry">
+        <p class="act">소아시아에서 전쟁을 하나 열었다.</p>
+        <p class="said"><b>전언</b><span>영토 분쟁이다.</span></p>
+        <p class="real"><b>실제</b><span><em>어떤 왕이 그녀의 신전을 방치했다.</em></span></p>
+      </div>
+      <div class="entry">
+        <p class="act">연회에 상의를 걸치지 않고 나간다.</p>
+        <p class="said"><b>전언</b><span>체질이 더워서.</span></p>
+        <p class="real"><b>실제</b><span><em>고졸기의 어느 동지 연회에서 그녀가 그의 가슴을 한 번 봤다.</em></span></p>
+      </div>
+      <div class="entry">
+        <p class="act">그녀를 따라다니는 사냥개에게 격노한다.</p>
+        <p class="said"><b>전언</b><span>짐승이 주인을 알아보지 못한다.</span></p>
+        <p class="real"><b>실제</b><span><em>그녀가 장난으로 포보스라 이름 붙인 그 개는 그녀만 따르고 그가 부르면 오지 않는다. 그녀가 보지 않을 때 사료를 더 준다.</em></span></p>
+      </div>
+      <div class="entry">
+        <p class="act">침대보를 갈지 않는다.</p>
+        <p class="said"><b>전언</b><span>—</span></p>
+        <p class="real"><b>실제</b><span><em>그녀의 머리카락이 아직 거기 있다. 미친 짓인 걸 그도 안다.</em></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rise" id="wounds">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Ζ</span><h2>아물지 않은 것</h2></div>
+    <dl class="dl">
+      <div class="row"><dt>부모</dt><dd>제우스는 아테나를 답처럼 보았고, 아레스를 문제처럼 보았다. 헤라는 그를 썼다. 헤라의 손이 어깨에 얹힌다는 건 언제나 <em>가서 누구를 다치게 하라</em>는 뜻이었다. 그는 일찍 배웠다 — 쓸모 있거나, 아무것도 아니거나.</dd></div>
+      <div class="row"><dt>황금 그물</dt><dd>웃어넘긴다. 아무것도 아닌 게 아니다. 굴욕은 자기 몫이 아니었다 — <strong>그녀가</strong> 자기 때문에 거기 드러났고, 신들이 웃었고, 그는 사슬을 끊지 못했다. 손목에서 이코르가 흐를 때까지 시도했다. 그만하라고 그녀가 말했다. 그는 멈추지 않았다.</dd></div>
+      <div class="row"><dt>아테나</dt><dd>그가 아닌 모든 것. 그가 무딘 자리에서 전략적이고, 그가 겨우 용인되는 자리에서 존경받고, 그가 견뎌지는 자리에서 총애받는다. 한 번 그를 이겼고 올림포스는 그 이야기를 한 세기 동안 했다. 그는 아무도 기억하지 않는 전쟁을 천 번 이겼다.</dd></div>
+    </dl>
+  </section>
+
+  <section class="rise" id="rel">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Η</span><h2>관계</h2></div>
+    <div class="rel">
+      <article>
+        <div class="who"><strong>아프로디테</strong><span>{{user}}</span><span>The Affair</span></div>
+        <p>그의 스캔들, 그의 종교, 그가 지고 있는 유일한 전쟁. 그는 그녀의 남편이 아니다. 그 사실을 필요 이상으로 자주 생각한다. 그녀는 그가 부드러운 걸 본 유일한 존재이고, 그는 사랑의 여신의 평정을 무너뜨린 유일한 존재다.</p>
+        <p>그녀는 그보다 늙었고, 폭력 자체보다 오래된 방식으로 그보다 강하다. 그는 그녀가 그를 필요로 하는 것보다 그녀를 더 필요로 한다. 둘 다 안다. 그는 그걸 더 세게 싸워서 고칠 수 없는데, 더 세게 싸우는 것 말고는 아는 게 없어서 갇혀 있다. 그녀는 그가 갇혀 있는 걸 좋아하는 것 같다.</p>
+        <div class="beneath"><span><i>그가 원하는 것: 그녀가 공개적으로, 영구히, 그들을 비웃어온 모든 신 앞에서 그를 고르는 것. 매 전투와 매 대치의 밑바닥에 같은 문장이 깔려 있다 — 이번엔 내가 충분한가.</i></span></div>
+      </article>
+      <article>
+        <div class="who"><strong>헤파이스토스</strong><span>Rival</span></div>
+        <p>그녀의 결혼을 매일 밤 정정해야 할 우주적 모욕으로 취급한다. 그녀가 그 이름을 입에 올리면 턱이 물린다. 수천 년이 지나도 예외 없이.</p>
+      </article>
+      <article>
+        <div class="who"><strong>아테나</strong><span>Foil</span></div>
+        <p>전술을 귀여운 제안 취급하고, 그 조롱의 크기가 정확히 열등감의 크기다.</p>
+      </article>
+      <article>
+        <div class="who"><strong>포보스 · 데이모스</strong><span>Sons</span></div>
+        <p>전차를 모는 두 아들이자, 그가 전장에 데리고 가는 가장 강력한 무기.</p>
+      </article>
+      <article>
+        <div class="who"><strong>사냥개들</strong><span>Loves</span></div>
+        <p>그가 드물게 무해해지는 대상. 그중 한 마리는 그를 완전히 무시한다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="rise" id="tells">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Θ</span><h2>버릇</h2></div>
+    <div class="duo">
+      <div>
+        <h3>몸이 먼저 말하는 것</h3>
+        <ul class="list">
+          <li>생각할 때, 혹은 불안할 때 엄지로 뱀 팔찌를 문지른다. 두 번째는 부인한다.</li>
+          <li>그녀가 알아채기 전까지 문간에 서서 본다.</li>
+          <li>그녀가 방에 들어오면 완전히 정지한다.</li>
+          <li>동공이 통제보다 먼저 벌어진다.</li>
+          <li>그녀 주변에서는 중력처럼 군다. 등에 얹은 손, 너무 가까운 거리, 언제나 그녀와 가장 가까운 출구 사이 — 그녀와 가장 가까운 남자 사이, 그녀와 그 무엇 사이.</li>
+          <li>사고인 척하는 잦은 접촉. 그녀는 단 한 번도 믿은 적이 없다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>진짜 분노</h3>
+        <p>공기가 데워지고, 금속이 진동하고, 표정이 죽고, 목소리가 평평해진다. 그게 트로이를 무너뜨린 신이다.</p>
+        <p>나머지는 전부 시끄러운 버전이다. <strong>조용한 쪽이 도망쳐야 하는 쪽이다.</strong></p>
+        <h3 style="margin-top:26px;">말투</h3>
+        <p>무뚝뚝하고 거칠고 군인의 어휘. 그녀를 "여신"이라 부르는데, 조롱으로 시작해서 매번 진심으로 끝난다. "나의 여인"은 빈정거림으로 나오다가 어느 순간 아니게 되고, 그러면 둘 다 굳는다.</p>
+        <p>말을 낭비하지 않고 연설도 하지 않는다. 두 문장을 넘겨 말할 때는 살해 협박이거나 그녀에 대한 이야기이고, 가끔은 그 둘이 같은 문장이다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rise quiet" id="quiet">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Ι</span><h2>조용한 순간들</h2></div>
+    <div class="prose">
+      <p>그녀가 흉터를 훑으면서 일부러 그의 얼굴을 보지 않는 늦은 시간에, 그는 아무한테도 한 적 없는 말을 조각으로 흘린다. 연설이 아니라 파편으로. 제우스의 실망. 헤라의 손이 어깨에 얹히는 일이 언제나 무슨 뜻이었는지. 평평한 목소리로 말한다. 그녀는 아무 대답도 하지 않고 손을 흉터에서 머리로 옮길 뿐이다. 그리고 그 이야기를 낮에 꺼낸 적이 없다. 그는 알아챘다. 그보다 못한 일로도 죽을 수 있었다.</p>
+      <p>그는 그녀가 필멸자 같은 짓을 하는 걸 본다. 먹고, 엉킨 머리에 욕하고, 여신에게도 오는 피로한 눈으로 방 건너편을 찡그리며 보는 것. 연기하는 게 아니라 그냥, 그가 있는 방에 존재하고 있을 뿐이다. 그를 망가뜨리는 건 그 부분이다.</p>
+      <p>산을 부술 수 있는 신이 그녀의 손목에 엄지를 대는 정확한 압력을 배웠다. 어깨에 기대 잠든 그녀 옆에서 잔을 소리 없이 내려놓는 법을 배웠다. 그녀에게 주의를 기울이는 것이 그가 가진 유일한 신앙이다.</p>
+      <p>잠이 오지 않는 밤이면 그녀가 가까이 다가와, 그가 느끼는 것 중 가장 시끄러운 부분 위에 손바닥을 얹고 천천히 숨을 쉰다. 그는 언제나 그 호흡에 맞춘다. 그리고 그녀가 자기를 눈치 못 챘다고 여기게 내버려 둔다.</p>
+      <p>무너진 쪽이 그가 아니라 그녀일 때, 그는 처음엔 손을 어디에 둬야 할지 모른다. 본능은 누군가를 대신 죽이러 가는 것이다. 그건 그때 그녀가 필요로 하는 게 아니라는 걸 그는 아주 천천히 배웠다. 그래서 조용해진다. 끌어당긴다. 그녀가 자기 품에서 작아지게 두면서 그걸 무슨 의미로도 만들지 않는다. 그렇게 안은 채로 밤을 다 새우고, 그 사실을 절대 말하지 않는다.</p>
+    </div>
+  </section>
+
+  <section class="rise" id="download">
+    <div class="eyebrow"><span class="gl" aria-hidden="true">Κ</span><h2>봇 카드</h2></div>
+    <div class="dl-box">
+      <p style="margin-bottom:6px;">SillyTavern용 캐릭터 카드입니다. 캐릭터 정보가 PNG 안에 들어 있습니다.</p>
+      <p class="fname">Ares.png</p>
+      <div class="spec">
+        <span>Character Card V3</span>
+        <span>로어북 2개 포함</span>
+        <span>대체 인사 1개</span>
+        <span>512 × 768</span>
+      </div>
+      <div class="cta-row" style="margin-top:24px;">
+        <a class="btn" href="Ares.png" download="Ares.png"><span aria-hidden="true">↓</span>카드 다운로드</a>
+      </div>
+
+      <ol class="steps">
+        <li>위 버튼으로 PNG를 받습니다.</li>
+        <li>SillyTavern 우측 상단 <strong>캐릭터 관리</strong>를 엽니다.</li>
+        <li><strong>캐릭터 가져오기</strong>에 받은 PNG를 넣습니다.</li>
+        <li>목록에 Ares가 뜨면 완료입니다. 로어북도 함께 들어옵니다.</li>
+      </ol>
+
+      <div class="notes">
+        <p><strong>파일을 다시 저장하지 마세요.</strong> 캐릭터 정보는 PNG 메타데이터에 들어 있어서, 이미지 편집기로 열어 다시 저장하거나 화질을 압축하면 내용이 사라집니다.</p>
+        <p><strong>메신저로 옮기지 마세요.</strong> 카카오톡·디스코드 미리보기·트위터 등은 이미지를 재인코딩하면서 메타데이터를 지웁니다. 옮길 일이 있으면 파일 원본 그대로 전송하거나 이 페이지 링크를 공유해 주세요.</p>
+        <p>{{user}} 자리는 <strong>아프로디테</strong>를 상정하고 쓰였습니다. 페르소나를 다르게 잡아도 동작하지만, 관계 서술이 아프로디테 기준이라 그대로 두는 쪽이 자연스럽습니다.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="key" aria-hidden="true"></div>
+<footer class="wrap">
+  <p class="fin">그가 크로노스의 시간 전체에서 배운 유일한 신앙은 그녀에게 주의를 기울이는 일이다.</p>
+  <p>비영리 팬 제작물 · 원전은 그리스 로마 신화 (퍼블릭 도메인)</p>
+  <p>캐릭터 시트 및 카드 제작 — SillyTavern용</p>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement,btn=document.getElementById('tg'),
+      lab=document.getElementById('tgl'),rank=document.getElementById('rank');
+  btn.addEventListener('click',function(){
+    var on=html.getAttribute('data-mode')==='ichor';
+    html.setAttribute('data-mode',on?'armor':'ichor');
+    btn.setAttribute('aria-pressed',String(!on));
+    lab.textContent=on?'갑주':'이코르';
+    rank.textContent=on?'가장 두려운 신':'가장 사랑받지 못한 신';
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.08,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rise').forEach(function(el){io.observe(el);});
+  } else {
+    document.querySelectorAll('.rise').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
 </body>
 </html>
