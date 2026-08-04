@@ -188,8 +188,139 @@ footer .fin{font-family:var(--serif);font-style:italic;font-size:16px;color:var(
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important;}html{scroll-behavior:auto;}.rise{opacity:1;transform:none;}}
 @media(max-width:520px){.row dt{flex:0 0 100%;padding-top:0;}.entry .said b,.entry .real b{flex:0 0 46px;}}
 </style>
+<style>
+/* ============ 시네마틱 인트로 시작화면 (추가) ============ */
+html.no-scroll{overflow:hidden;height:100%;}
+html.no-scroll body{overflow:hidden;}
+
+/* 전체 오버레이 */
+.intro{
+  position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(120% 85% at 50% 115%, rgba(201,40,58,.20), transparent 55%),
+    radial-gradient(65% 42% at 50% -4%, rgba(168,203,42,.05), transparent 70%),
+    #070806;
+  opacity:1;visibility:visible;
+  transition:opacity 1.05s ease, visibility 1.05s ease;
+}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;}
+.intro-inner{position:relative;z-index:2;text-align:center;padding:0 22px;
+  transform:translateY(0);transition:transform 1.05s ease;}
+.intro.out{opacity:0;visibility:hidden;pointer-events:none;}
+.intro.out .intro-inner{transform:translateY(-20px) scale(1.05);}
+
+/* 등장 연출 */
+.intro.entering .intro-inner>*{opacity:0;animation:riseIn 1.15s cubic-bezier(.2,.7,.2,1) forwards;}
+.intro.entering .ch{opacity:0;animation:riseIn 1.15s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--e,0s);}
+.intro.entering .intro-greek{animation-delay:.5s;}
+.intro.entering .intro-title{animation-delay:.9s;}
+.intro.entering .intro-role{animation-delay:1.32s;}
+.intro.entering .intro-role-ko{animation-delay:1.5s;}
+.intro.entering .intro-rule{animation-delay:1.68s;}
+.intro.entering .intro-quote{animation-delay:1.85s;}
+.intro.entering .intro-enter{animation-delay:2.15s;}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px);filter:blur(7px);}to{opacity:1;transform:none;filter:none;}}
+
+/* 그리스 문자 — 횃불처럼 깜박임 */
+.intro-greek{font-family:var(--serif);font-weight:800;font-size:clamp(58px,15vw,140px);line-height:.9;margin:0 0 8px;letter-spacing:.05em;
+  color:transparent;-webkit-text-stroke:1.4px rgba(168,203,42,.5);
+  text-shadow:0 0 34px rgba(239,165,36,.20);
+  animation:grkFlick 4.6s ease-in-out infinite;}
+@keyframes grkFlick{
+  0%,100%{opacity:.55} 7%{opacity:.95} 9%{opacity:.55} 11%{opacity:.9} 12.5%{opacity:.6}
+  46%{opacity:.62} 51%{opacity:.92} 53%{opacity:.6} 84%{opacity:.66} 88%{opacity:.85} 90%{opacity:.62}}
+
+/* 이름 */
+.intro-title{font-family:var(--serif);font-weight:800;font-size:clamp(42px,10.5vw,92px);line-height:1.08;letter-spacing:-.03em;margin:0;
+  color:var(--ink);text-shadow:0 0 44px rgba(201,40,58,.32);}
+.intro-title em{font-style:normal;color:var(--crimson);text-shadow:0 0 26px rgba(201,40,58,.85);}
+
+.intro-role{font-family:var(--caps);font-size:clamp(9px,2vw,12px);letter-spacing:.32em;color:var(--amber);margin:20px 0 0;text-transform:uppercase;}
+.intro-role-ko{font-size:13px;letter-spacing:.18em;color:var(--dim);margin:8px 0 0;}
+
+.intro-rule{width:min(320px,64vw);height:1px;margin:28px auto 0;background:linear-gradient(90deg,transparent,var(--crimson),transparent);position:relative;}
+.intro-rule::after{content:'';position:absolute;left:50%;top:-3.5px;transform:translateX(-50%) rotate(45deg);width:7px;height:7px;background:var(--crimson);box-shadow:0 0 12px var(--crimson);}
+
+.intro-quote{font-family:var(--serif);font-style:italic;font-size:clamp(13px,2.7vw,16px);color:var(--dim);margin:22px 0 0;letter-spacing:.02em;}
+
+/* 입장 버튼 */
+.intro-enter{margin:46px auto 0;display:block;background:none;border:1px solid rgba(239,165,36,.5);color:var(--ink);
+  font-family:var(--sans);padding:16px 36px;cursor:pointer;position:relative;
+  transition:border-color .3s,box-shadow .3s,color .3s;
+  animation:enterPulse 2.4s ease-in-out infinite;}
+.intro-enter:hover{border-color:var(--amber);color:var(--amber);box-shadow:0 0 30px rgba(239,165,36,.38),inset 0 0 20px rgba(239,165,36,.12);}
+.intro-enter:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+.intro-enter .t{display:block;font-weight:700;font-size:14.5px;letter-spacing:.16em;}
+.intro-enter .s{display:block;font-family:var(--caps);font-size:8.5px;letter-spacing:.36em;color:var(--dim);margin-top:7px;}
+@keyframes enterPulse{0%,100%{box-shadow:0 0 0 rgba(239,165,36,0);}50%{box-shadow:0 0 24px rgba(239,165,36,.30);}}
+
+/* 음악 토글 (인트로 우하단) */
+.intro-music{position:absolute;z-index:3;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(239,165,36,.4);background:rgba(14,15,9,.65);color:var(--amber);
+  font-size:15px;cursor:pointer;display:grid;place-items:center;
+  transition:border-color .3s,box-shadow .3s,color .3s,opacity .3s;}
+.intro-music:hover{border-color:var(--amber);box-shadow:0 0 16px rgba(239,165,36,.4);}
+.intro-music.off{color:var(--dim);border-color:var(--rule);opacity:.55;}
+.intro-credit{position:absolute;z-index:3;left:0;right:0;bottom:30px;text-align:center;
+  font-size:10px;letter-spacing:.12em;color:rgba(148,143,124,.5);}
+
+/* 플래시 / 흔들림 / 문자 소각 */
+.intro-flash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,60%),rgba(255,238,195,.95),rgba(239,165,36,.55) 20%,rgba(201,40,58,.30) 42%,transparent 70%);}
+.intro.flashing .intro-flash{animation:flash 1.15s ease-out forwards;}
+@keyframes flash{0%{opacity:0;}12%{opacity:1;}100%{opacity:0;}}
+.intro.shake{animation:shake .45s ease;}
+@keyframes shake{
+  0%,100%{transform:translate(0,0);}
+  20%{transform:translate(-8px,3px);}40%{transform:translate(7px,-4px);}
+  60%{transform:translate(-4px,2px);}80%{transform:translate(3px,-1px);}}
+.intro.burning .ch{animation:charBurn .85s ease forwards;animation-delay:var(--d,0s);}
+@keyframes charBurn{
+  0%{opacity:1;color:var(--ink);filter:blur(0);}
+  40%{color:var(--amber);filter:blur(1px);}
+  100%{opacity:0;color:var(--crimson);filter:blur(4px);transform:translateY(-9px);}}
+
+/* 입장 후 — 떠다니는 음악 토글 */
+.music-float{position:fixed;right:16px;bottom:16px;z-index:70;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--rule);background:color-mix(in srgb,var(--paper) 82%,transparent);
+  backdrop-filter:blur(8px);color:var(--accent);font-size:16px;cursor:pointer;
+  display:none;align-items:center;justify-content:center;
+  transition:border-color .3s,color .3s,opacity .3s,box-shadow .3s;}
+.music-float.show{display:flex;}
+.music-float:hover{border-color:var(--accent);box-shadow:0 0 16px rgba(239,165,36,.35);}
+.music-float.off{color:var(--dim);opacity:.55;}
+.music-float:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+@media(max-width:520px){.intro-credit{bottom:74px;}.intro-music{right:14px;bottom:14px;}}
+
+</style>
 </head>
 <body>
+<!-- ============ 시네마틱 인트로 시작화면 (추가) ============ -->
+<div class="intro" id="intro" role="presentation" aria-label="아레스 — 시작 화면">
+  <canvas id="intro-canvas" aria-hidden="true"></canvas>
+  <div class="intro-inner">
+    <p class="intro-greek" aria-hidden="true"><span class="ch">Ἄ</span><span class="ch">Ρ</span><span class="ch">Η</span><span class="ch">Σ</span></p>
+    <div class="intro-title"><span class="ch">아</span><span class="ch">레</span><em class="ch">스</em></div>
+    <p class="intro-role">God of War · Violence · Bloodlust</p>
+    <p class="intro-role-ko">전쟁 · 폭력 · 유혈의 신</p>
+    <div class="intro-rule" aria-hidden="true"></div>
+    <p class="intro-quote">피에 젖은 자. 필멸자의 재앙.</p>
+    <button class="intro-enter" id="enterBtn" type="button">
+      <span class="t">클릭하여 입장</span>
+      <span class="s">CLICK TO ENTER</span>
+    </button>
+  </div>
+  <button class="intro-music off" id="musicBtn" type="button" aria-pressed="false" title="배경 음악 켜기">♪</button>
+  <p class="intro-credit">BGM · Epical Drums 06 (Grigoriy Nuzhny) — Mixkit Free License</p>
+  <div class="intro-flash" id="introFlash" aria-hidden="true"></div>
+  <audio id="bgm" src="ares-bgm.mp3" preload="auto" loop></audio>
+</div>
+
+<!-- 입장 후 뜨는 음악 토글 (추가) -->
+<button class="music-float" id="musicFloat" type="button" title="배경 음악 끄기">♪</button>
+
 
 <div class="bar">
   <div class="wrap bar-in">
@@ -474,5 +605,206 @@ footer .fin{font-family:var(--serif);font-style:italic;font-size:16px;color:var(
   }
 })();
 </script>
-</body>
+<script>
+/* ============ 인트로 시작화면 로직: 불꽃 입자 + BGM + 입장 전환 (추가) ============ */
+(function(){
+  var root=document.documentElement,
+      intro=document.getElementById('intro'),
+      canvas=document.getElementById('intro-canvas'),
+      ctx=canvas.getContext('2d'),
+      audio=document.getElementById('bgm'),
+      musicBtn=document.getElementById('musicBtn'),
+      musicFloat=document.getElementById('musicFloat');
+
+  var W=0,H=0,DPR=1,raf=null,entered=false,musicOn=false;
+  var embers=[],burst=[],rings=[];
+
+  /* ---- 캔버스 크기 ---- */
+  function size(){
+    DPR=Math.min(2,window.devicePixelRatio||1);
+    W=window.innerWidth;H=window.innerHeight;
+    canvas.width=W*DPR;canvas.height=H*DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  window.addEventListener('resize',size);
+  size();
+
+  /* ---- 잔불(대기 상태의 타오르는 재) ---- */
+  function spawnEmber(){
+    embers.push({
+      x:Math.random()*W,y:H+8+Math.random()*20,
+      vx:(Math.random()-.5)*.3,vy:-(.35+Math.random()*1.0),
+      r:.6+Math.random()*1.5,
+      life:500+Math.random()*800,t:0,ph:Math.random()*6.28,sp:.5+Math.random()*1.4
+    });
+  }
+  function drawEmber(e){
+    e.t++;e.x+=e.vx+Math.sin(e.t*.012+e.ph)*.35;e.y+=e.vy;
+    var k=1-e.t/e.life;
+    if(k<=0||e.y<-24)return false;
+    var a=(.10+.42*Math.abs(Math.sin(e.t*.045+e.ph*e.sp)))*k;
+    ctx.fillStyle='rgba(255,116,36,'+a+')';
+    ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,6.283);ctx.fill();
+    ctx.fillStyle='rgba(255,224,160,'+(a*.5)+')';
+    ctx.beginPath();ctx.arc(e.x,e.y,e.r*.45,0,6.283);ctx.fill();
+    return true;
+  }
+
+  /* ---- 폭발 불길 ---- */
+  function spawnBurst(px,py,n,speed,flame){
+    for(var i=0;i<n;i++){
+      var ang=Math.random()*6.283,sp=speed*(.25+Math.random()*.85);
+      burst.push({
+        x:px,y:py,
+        vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-(flame?Math.random()*1.6:0),
+        r:1.6+Math.random()*3.2,life:42+Math.random()*52,t:0,
+        hue:14+Math.random()*30,spark:Math.random()<.22
+      });
+    }
+  }
+  function flameWall(){
+    for(var x=0;x<=W;x+=7){
+      burst.push({
+        x:x+Math.random()*6,y:H+Math.random()*24,
+        vx:(Math.random()-.5)*1.6,vy:-(3+Math.random()*4.2),
+        r:2.6+Math.random()*3.4,life:55+Math.random()*48,t:0,
+        hue:16+Math.random()*26,spark:false
+      });
+    }
+  }
+  function drawBurst(p){
+    p.t++;p.x+=p.vx;p.y+=p.vy;
+    p.vy+=(p.spark?.06:.11);p.vx*=.985;
+    var k=1-p.t/p.life;
+    if(k<=0)return false;
+    var r=p.r*(1+p.t*.02),a=k*.9;
+    ctx.fillStyle='hsla('+p.hue+',100%,'+(p.spark?70:55)+'%,'+(a*.85)+')';
+    ctx.beginPath();ctx.arc(p.x,p.y,r*1.6,0,6.283);ctx.fill();
+    ctx.fillStyle='hsla('+(p.hue-8)+',100%,'+(p.spark?85:72)+'%,'+a+')';
+    ctx.beginPath();ctx.arc(p.x,p.y,r*.8,0,6.283);ctx.fill();
+    return true;
+  }
+  function drawRing(rg){
+    rg.t++;var k=1-rg.t/rg.life;
+    if(k<=0)return false;
+    var rad=rg.r0+(rg.r1-rg.r0)*(1-k*k);
+    ctx.strokeStyle='rgba(255,176,88,'+(k*.7)+')';
+    ctx.lineWidth=2.5*k+.5;
+    ctx.beginPath();ctx.arc(rg.x,rg.y,rad,0,6.283);ctx.stroke();
+    return true;
+  }
+
+  /* ---- 메인 루프 ---- */
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    if(embers.length<Math.min(70,Math.round(W/14)))spawnEmber();
+    for(var i=embers.length-1;i>=0;i--){if(!drawEmber(embers[i]))embers.splice(i,1);}
+    for(i=burst.length-1;i>=0;i--){if(!drawBurst(burst[i]))burst.splice(i,1);}
+    for(i=rings.length-1;i>=0;i--){if(!drawRing(rings[i]))rings.splice(i,1);}
+    raf=requestAnimationFrame(loop);
+  }
+  loop();
+
+  /* ---- BGM ---- */
+  function rampVolume(to){
+    var step=to>audio.volume?.018:-.04;
+    function f(){
+      audio.volume+=step;
+      if((step>0&&audio.volume<to)||(step<0&&audio.volume>to))raf=raf||0,requestAnimationFrame(f);
+      else audio.volume=to;
+    }
+    f();
+  }
+  function startMusic(){
+    if(musicOn)return;
+    musicOn=true;
+    audio.volume=0;
+    var p=audio.play();
+    if(p&&p.catch)p.catch(function(){});
+    rampVolume(.85);
+    syncIcons();
+  }
+  function stopMusic(){musicOn=false;audio.pause();syncIcons();}
+  function toggleMusic(){
+    if(musicOn){stopMusic();}
+    else{
+      if(audio.paused){audio.volume=0;audio.play().catch(function(){});rampVolume(.85);musicOn=true;syncIcons();}
+      else startMusic();
+    }
+  }
+  function syncIcons(){
+    musicBtn.classList.toggle('off',!musicOn);
+    musicFloat.classList.toggle('off',!musicOn);
+    musicBtn.setAttribute('aria-pressed',String(musicOn));
+    musicFloat.setAttribute('aria-pressed',String(musicOn));
+    musicFloat.title=musicOn?'배경 음악 끄기':'배경 음악 켜기';
+  }
+
+  /* ---- 입장 연출 ---- */
+  function enter(e){
+    if(entered)return;
+    entered=true;
+    var px=e&&e.clientX?e.clientX:W*.5,
+        py=e&&e.clientY?e.clientY:H*.5;
+
+    startMusic();
+    spawnBurst(px,py,190,7.5,false);
+    spawnBurst(px,py,70,11,true);   /* 불꽃(스파크) */
+    flameWall();                     /* 화면 하단에서 치솟는 불길 */
+    rings.push({x:px,y:py,r0:6,r1:Math.max(W,H)*.55,life:26,t:0});
+
+    intro.style.setProperty('--fx',px+'px');
+    intro.style.setProperty('--fy',py+'px');
+    intro.classList.add('flashing','shake');
+    setTimeout(function(){intro.classList.remove('flashing');},1250);
+    setTimeout(function(){intro.classList.remove('shake');},500);
+
+    var chars=intro.querySelectorAll('.ch');
+    for(var i=0;i<chars.length;i++)chars[i].style.setProperty('--d',(i*52)+'ms');
+    setTimeout(function(){intro.classList.add('burning');},260);   /* 제목 소각 */
+
+    setTimeout(function(){
+      intro.classList.add('out');               /* 인트로 페이드아웃 → 본 사이트 노출 */
+      root.classList.remove('no-scroll');
+      musicFloat.classList.add('show');
+    },950);
+
+    setTimeout(function(){
+      if(raf)cancelAnimationFrame(raf);
+      intro.style.display='none';               /* 오버레이 제거 */
+    },2350);
+  }
+
+  /* ---- 이벤트 ---- */
+  intro.addEventListener('click',function(e){
+    if(e.target.closest('.intro-music'))return;
+    enter(e);
+  });
+  musicBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    toggleMusic();
+  });
+  musicFloat.addEventListener('click',function(){toggleMusic();});
+  document.addEventListener('keydown',function(e){
+    if(!entered&&(e.key==='Enter'||e.key===' ')){
+      e.preventDefault();
+      enter(e);
+    }
+  });
+
+  /* ---- 초기화 ---- */
+  root.classList.add('no-scroll');       /* 인트로 동안 스크롤 잠금 */
+  intro.classList.add('entering');       /* 타이틀 등장 연출 */
+  var chs=intro.querySelectorAll('.ch');
+  for(var i=0;i<chs.length;i++){
+    var base=i<4?.5:.9;                  /* 그리스 문자 먼저, 이름 나중 */
+    chs[i].style.setProperty('--e',(base+i*.09)+'s');
+  }
+  setTimeout(function(){intro.classList.remove('entering');},3400);
+  syncIcons();
+})();
+
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a25df40fcbede434',t:'MTc4NTg1MDYxMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
